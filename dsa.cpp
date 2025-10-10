@@ -100,3 +100,91 @@ int main(){
 
   }cout << endl ; 
 }
+
+
+
+
+//VECTORS
+
+int main(){
+  vector <int> vec(5 , 11);//vector of size 5 and all elements are initialized to 11
+  
+  for(int i :vec){  //FOR EACH LOOP ITERATOR I IS NOT THE INDEX BUT THE VALUE ON THAT INDEX 
+    cout << i << endl;
+  }
+  return 0;
+}
+
+
+int main(){
+  vector <int> vec;
+  vec.push_back(25);
+  vec.push_back(35);
+  vec.push_back(46);
+
+
+  cout << "After pushback Size of vector is =" << vec.size() << endl;
+
+  vec.pop_back();//Vector ka size 3 hai and terminal mein 2 print karega (25,35)
+  
+  for(int val :vec){
+    cout << val << endl;
+  }
+  return 0;
+}
+
+// CAPACITY AND SIZE OF A VECTOR
+int main(){
+  vector <int> vec;
+  vec.push_back(25);
+  vec.push_back(35);
+  vec.push_back(46);
+
+
+  cout << "Size=" << vec.size() << endl;//3
+  cout << "Capacity=" << vec.capacity() << endl;//4
+
+
+
+  
+
+
+
+int main() {
+    int size = 5;
+    int arr[5] = {1, 2, 3, 4, 5};
+
+    for (int start = 0; start < size; start++) {
+        for (int end = start; end < size; end++) {
+            for (int i = start; i <= end; i++) {
+                cout << arr[i] << " ";  // Added space for better output readability
+            }
+            cout << endl;
+        }
+    }
+    return 0;  // Moved outside the loops
+}
+
+//MAXIMUM SUBARRAY SUM   THIS IS AN EXAMPLE OF BRUTE FORCE APPROACH 
+//IN WHICH  COMPLEXITY IS O(N2)
+int main()
+{
+  int size = 5;
+  int arr[5] = {123, 23, 31, 48, 52};
+  int max_sum = INT_MIN;
+
+  for (int start = 0; start < size; start++)
+  {
+    int cur_sum = 0;
+    for (int end = start; end < size; end++)
+    {
+      cur_sum += arr[end];
+      max_sum = max(max_sum, cur_sum);
+    };
+  }
+  cout << "max subarray sum : " << max_sum << endl;
+
+return 0; // Moved outside the loops
+}
+
+
