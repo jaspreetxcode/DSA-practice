@@ -210,5 +210,27 @@ return 0; // Moved outside the loops
 
     }
 
+//leetcode 121 maxprofit from selling stocks [7,1,5,3,6,4]
+
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int maxProfit = 0;
+        int bestBuy = prices[0];
+
+        for (int i = 1; i < prices.size(); i++) {
+            // If selling today gives profit, compute it
+            if (prices[i] > bestBuy) {
+                maxProfit = max(maxProfit, prices[i] - bestBuy);
+            }
+            // Update best buy price
+            bestBuy = min(bestBuy, prices[i]);
+        }
+
+        return maxProfit;
+    }
+};
+
+
 
 
